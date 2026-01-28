@@ -1,0 +1,124 @@
+﻿<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Proyecto 1 - JSON Server + CRUD + Roles</title>
+  <!-- Tailwind via CDN para estilos rapidos. -->
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 text-slate-900">
+  <!--
+    Esta SPA simple se sirve desde JSON Server (carpeta /public).
+    La API vive en el mismo host, asi que usamos rutas relativas como /users.
+  -->
+  <main class="max-w-5xl mx-auto p-6 space-y-8">
+    <header class="space-y-2">
+      <h1 class="text-3xl font-bold">Proyecto 1: JSON Server + CRUD + Roles</h1>
+      <p class="text-slate-600">
+        Demo con JSON Server y un CRUD de usuarios. Se simula el rol activo (admin o user)
+        para habilitar o bloquear acciones en el front.
+      </p>
+    </header>
+
+    <!-- Selector de rol activo (simulacion en el front) -->
+    <section class="bg-white p-4 rounded-xl shadow-sm border">
+      <h2 class="text-xl font-semibold">Rol activo (simulado)</h2>
+      <p class="text-sm text-slate-500">
+        Este selector no autentica; solo cambia la UI para demostrar manejo de roles.
+      </p>
+      <div class="mt-3">
+        <label class="text-sm font-medium">Rol actual</label>
+        <select id="currentRole" class="ml-3 border rounded px-2 py-1">
+          <option value="admin">admin</option>
+          <option value="user">user</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- Formulario para crear/editar usuarios -->
+    <section class="bg-white p-4 rounded-xl shadow-sm border">
+      <h2 class="text-xl font-semibold">Crear / Editar usuario</h2>
+      <form id="userForm" class="grid md:grid-cols-2 gap-3 mt-3">
+        <input type="hidden" id="userId" />
+        <div>
+          <label class="text-sm font-medium">Nombre</label>
+          <input id="name" class="w-full border rounded px-2 py-1" placeholder="Nombre" required />
+        </div>
+        <div>
+          <label class="text-sm font-medium">Email</label>
+          <input id="email" class="w-full border rounded px-2 py-1" placeholder="correo@dominio.com" required />
+        </div>
+        <div>
+          <label class="text-sm font-medium">Rol</label>
+          <select id="role" class="w-full border rounded px-2 py-1">
+            <option value="admin">admin</option>
+            <option value="user">user</option>
+          </select>
+        </div>
+        <div class="flex items-end gap-2">
+          <button id="saveBtn" type="submit" class="bg-blue-600 text-white px-4 py-2 rounded">
+            Guardar
+          </button>
+          <button id="cancelBtn" type="button" class="border px-4 py-2 rounded">
+            Cancelar
+          </button>
+        </div>
+      </form>
+      <p id="formHint" class="text-sm text-slate-500 mt-2"></p>
+    </section>
+
+    <!-- Lista de usuarios -->
+    <section class="bg-white p-4 rounded-xl shadow-sm border">
+      <div class="flex items-center justify-between">
+        <h2 class="text-xl font-semibold">Usuarios</h2>
+        <button id="reloadBtn" class="border px-3 py-1 rounded">Recargar</button>
+      </div>
+      <!-- Controles de busqueda y paginacion -->
+      <div class="mt-3 grid md:grid-cols-3 gap-3">
+        <input id="searchInput" class="border rounded px-2 py-1" placeholder="Buscar por nombre o email" />
+        <select id="pageSize" class="border rounded px-2 py-1">
+          <option value="5">5 por pagina</option>
+          <option value="10">10 por pagina</option>
+          <option value="20">20 por pagina</option>
+        </select>
+        <div class="flex items-center gap-2 justify-end">
+          <button id="prevPage" class="border px-3 py-1 rounded">Anterior</button>
+          <span id="pageInfo" class="text-sm text-slate-600">Pagina 1 de 1</span>
+          <button id="nextPage" class="border px-3 py-1 rounded">Siguiente</button>
+        </div>
+      </div>
+      <ul id="userList" class="mt-3 space-y-2"></ul>
+    </section>
+
+    <!-- Descripcion de metodos HTTP (requisito) -->
+    <section class="bg-white p-4 rounded-xl shadow-sm border">
+      <h2 class="text-xl font-semibold">Metodos HTTP usados</h2>
+      <div class="grid md:grid-cols-2 gap-4 mt-3 text-sm text-slate-700">
+        <div class="p-3 border rounded">
+          <p class="font-semibold">GET</p>
+          <p>Lee datos del servidor. En este proyecto se usa para listar usuarios.</p>
+        </div>
+        <div class="p-3 border rounded">
+          <p class="font-semibold">POST</p>
+          <p>Crea un recurso nuevo. Se usa para crear usuarios desde el formulario.</p>
+        </div>
+        <div class="p-3 border rounded">
+          <p class="font-semibold">PUT</p>
+          <p>Reemplaza un recurso completo. Se usa para editar usuarios existentes.</p>
+        </div>
+        <div class="p-3 border rounded">
+          <p class="font-semibold">PATCH</p>
+          <p>Actualiza solo algunos campos. (Ejemplo incluido en el codigo).</p>
+        </div>
+        <div class="p-3 border rounded">
+          <p class="font-semibold">DELETE</p>
+          <p>Elimina un recurso. Solo el rol admin ve el boton de eliminar.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

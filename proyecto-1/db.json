@@ -1,0 +1,40 @@
+{
+  "users": [
+    {
+      "id": 2,
+      "name": "fffff",
+      "email": "user@demo.com",
+      "role": "user"
+    },
+    {
+      "id": 4,
+      "name": "Anfff",
+      "email": "okir@hotmail.com",
+      "role": "user"
+    },
+    {
+      "name": "daaa",
+      "email": "ana@gardencoffee.com",
+      "role": "admin",
+      "id": 5
+    },
+    {
+      "name": "Ana Lopez",
+      "email": "juanokiry@hotmail.com",
+      "role": "user",
+      "id": 6
+    },
+    {
+      "id": 7,
+      "name": "Admin Gar",
+      "email": "juanokiry@hail.com",
+      "role": "user"
+    },
+    {
+      "id": 8,
+      "name": "hhhh",
+      "email": "jukiry@hotmail.com",
+      "role": "user"
+    }
+  ]
+}
